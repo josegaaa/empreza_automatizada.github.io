@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empresa Automatizada - Automatización Empresarial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Botón Flotante de Telegram */
+        .telegram-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        .telegram-button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #0088cc 0%, #229ED9 100%);
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 8px 25px rgba(0, 136, 204, 0.5);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .telegram-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 136, 204, 0.7);
+            background: linear-gradient(135deg, #229ED9 0%, #0088cc 100%);
+        }
+
+        .telegram-icon {
+            font-size: 1.5em;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0a0a 100%);
+            padding: 80px 0;
+            text-align: center;
+            border-bottom: 3px solid #c41e3a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(196,30,58,0.1)"/></svg>');
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+
+        .logo {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            background: #fff;
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 0 30px rgba(196, 30, 58, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #fff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #c41e3a;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: #fff;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #c41e3a;
+        }
+
+        /* Problem/Solution Cards */
+        .problem-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: #c41e3a;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
+        }
+
+        .card h3 {
+            color: #c41e3a;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            font-size: 1.1em;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0a0a 100%);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #c41e3a;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            color: #c41e3a;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #fff;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            border-color: #c41e3a;
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .feature h4 {
+            color: #fff;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .feature p {
+            color: #b0b0b0;
+            font-size: 0.95em;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            border: 2px solid #333;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            border-color: #c41e3a;
+            transform: scale(1.05);
+        }
+
+        .tech-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .tech-item span {
+            display: block;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+/* Employee Portal */
+        .employee-portal {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .login-box {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 10px;
+            border: 2px solid #c41e3a;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-box h3 {
+            color: #fff;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+        }
+
+        .login-box input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #333;
+            background: #0a0a0a;
+            color: #fff;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: #c41e3a;
+        }
+
+        .login-box button {
+            background: #c41e3a;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .login-box button:hover:not(:disabled) {
+            background: #a01830;
+            transform: scale(1.05);
+        }
+
+        .login-box button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #loginMessage {
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .welcome-message {
+            background: linear-gradient(135deg, #c41e3a 0%, #a01830 100%);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome-message h3 {
+            color: #fff;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .welcome-message p {
+            color: #f0f0f0;
+            font-size: 1.2em;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .dashboard-card {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #333;
+        }
+
+        .dashboard-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .dashboard-card h4 {
+            color: #c41e3a;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .rank-display {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .rank-number {
+            font-size: 4em;
+            color: #c41e3a;
+            font-weight: bold;
+        }
+
+        .rank-label {
+            color: #b0b0b0;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .top-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: #0a0a0a;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 2px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .top-item:hover {
+            border-color: #555;
+            transform: translateX(5px);
+        }
+
+        .top-item.highlight {
+            background: linear-gradient(90deg, #2d0a0a 0%, #1a1a1a 100%);
+            border-color: #c41e3a;
+            box-shadow: 0 0 20px rgba(196, 30, 58, 0.3);
+        }
+
+        .top-rank {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #c41e3a;
+            min-width: 50px;
+        }
+
+        .top-name {
+            flex: 1;
+            color: #fff;
+            font-size: 1.1em;
+            text-transform: capitalize;
+        }
+
+        .top-aportes {
+            color: #b0b0b0;
+            font-weight: 600;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            padding: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #0a0a0a;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #333;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c41e3a 0%, #ff4458 100%);
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #b0b0b0;
+            font-size: 1.1em;
+        }
+
+        /* Chart Container */
+        #chartContainer {
+            padding: 20px;
+            min-height: 300px;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .chart-label {
+            min-width: 150px;
+            color: #fff;
+            font-size: 0.95em;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .chart-bar-container {
+            flex: 1;
+            height: 30px;
+            background: #0a0a0a;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c41e3a 0%, #ff4458 100%);
+            transition: width 0.8s ease;
+        }
+
+        .chart-value {
+            min-width: 40px;
+            color: #c41e3a;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        /* Stats List */
+        .stats-list {
+            padding: 20px 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: #0a0a0a;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #333;
+        }
+
+        .stat-label-small {
+            color: #b0b0b0;
+            font-size: 1em;
+        }
+
+        .stat-value {
+            color: #c41e3a;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 3px solid #c41e3a;
+            margin-top: 80px;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .problem-solution,
+            .features,
+            .stats,
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-card.full-width {
+                grid-column: 1;
+            }
+
+            .tech-stack {
+                gap: 20px;
+            }
+
+            .chart-label {
+                min-width: 100px;
+                font-size: 0.85em;
+            }
+
+            .telegram-float {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .telegram-button {
+                padding: 14px 24px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón Flotante de Telegram -->
+    <div class="telegram-float">
+        <a href="https://t.me/asistentedereuniones56_bot" target="_blank" class="telegram-button">
+            <span class="telegram-icon">✈️</span>
+            <span>Probar Bot</span>
+        </a>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='90' fill='%23000'/%3E%3Ctext x='100' y='110' font-size='40' fill='%23c41e3a' text-anchor='middle' font-weight='bold' font-family='Arial'%3EWAGNER%3C/text%3E%3Ctext x='100' y='140' font-size='25' fill='%23c41e3a' text-anchor='middle' font-family='Arial'%3EGROUP%3C/text%3E%3C/svg%3E" alt="Empresa Automatizada">
+            </div>
+            <h1>🏢 Empresa Automatizada</h1>
+            <p class="subtitle">Sistema Inteligente de Automatización Empresarial</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">El Desafío y la Solución</h2>
+            <div class="problem-solution">
+                <div class="card">
+                    <h3>❌ El Problema</h3>
+                    <p>El registro manual de empleados era un proceso tedioso y lento. Cada nuevo empleado requería que el administrador ingresara manualmente sus datos uno por uno, consumiendo tiempo valioso y siendo propenso a errores humanos. La gestión de reuniones y recolección de aportes también era completamente manual.</p>
+                </div>
+                <div class="card">
+                    <h3>✅ La Solución</h3>
+                    <p>Sistema automatizado completo que permite a los empleados auto-registrarse mediante Telegram, mientras que el dueño puede gestionar reuniones, recolectar aportes y visualizar datos en tiempo real. Todo automatizado con IA integrada para respuestas instantáneas, eliminando procesos manuales y ahorrando horas de trabajo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Métricas de Impacto</h2>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Automatizado</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Funciones Principales</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Empleados Soportados</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Características Principales</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">👤</div>
+                    <h4>Auto-Registro</h4>
+                    <p>Los empleados se registran por sí mismos a través de un bot de Telegram intuitivo y conversacional con IA.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📅</div>
+                    <h4>Gestión de Reuniones</h4>
+                    <p>Creación automática de eventos en Google Calendar con confirmación de asistencia vía email.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📝</div>
+                    <h4>Formularios Dinámicos</h4>
+                    <p>Envío masivo de correos con formularios personalizados para recolectar aportes de empleados.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h4>Visualización de Datos</h4>
+                    <p>Dashboard en tiempo real con rankings y estadísticas de aportes por empleado.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🤖</div>
+                    <h4>IA Integrada</h4>
+                    <p>Google Gemini integrado para respuestas inteligentes y naturales a los usuarios.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Respuesta Instantánea</h4>
+                    <p>Procesamiento automático y respuestas en segundos, sin intervención humana.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Stack Tecnológico</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-icon">🔄</div>
+                    <span>N8N</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">💬</div>
+                    <span>Telegram</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📊</div>
+                    <span>Google Sheets</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📧</div>
+                    <span>Gmail</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📅</div>
+                    <span>Google Calendar</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🤖</div>
+                    <span>Google Gemini</span>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="section" style="background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 100%);">
+        <div class="container">
+            <h2 class="section-title">🔐 Portal del Empleado</h2>
+            <p style="text-align: center; color: #b0b0b0; font-size: 1.2em; margin-bottom: 50px;">Ingresa tu correo corporativo para ver tu ranking y estadísticas</p>
+            
+            <div class="employee-portal">
+                <div class="login-box">
+                    <h3>Acceso al Dashboard</h3>
+                    <input type="email" id="employeeEmail" placeholder="ejemplo@empresa.com" />
+                    <button id="loginBtn">Ver mis estadísticas</button>
+                    <p id="loginMessage"></p>
+                </div>
+
+                <div id="dashboardContainer" style="display: none;">
+                    <div class="welcome-message">
+                        <h3 id="welcomeText"></h3>
+                        <p id="employeeInfo"></p>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h4>Mi Posición</h4>
+                            <div class="rank-display">
+                                <div class="rank-number" id="employeeRank">#0</div>
+                                <div class="rank-label">de <span id="totalEmployees">0</span> empleados</div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h4>Mis Aportes</h4>
+                            <div class="rank-display">
+                                <div class="rank-number" id="totalAportes">0</div>
+                                <div class="rank-label">aportes registrados</div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h4>📈 Mi Progreso</h4>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progressBar"></div>
+                                </div>
+                                <p class="progress-text" id="progressText">0% del líder</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h4>🎯 Meta Personal</h4>
+                            <div class="rank-display">
+                                <div class="rank-number" id="aportesToTop" style="font-size: 2.5em;">0</div>
+                                <div class="rank-label">aportes para Top 3</div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card full-width">
+                            <h4>📊 Distribución de Aportes por Empleado</h4>
+                            <div id="chartContainer"></div>
+                        </div>
+
+                        <div class="dashboard-card full-width">
+                            <h4>🏆 Top 5 Empleados con Más Aportes</h4>
+                            <div id="topEmployees"></div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h4>📉 Estadísticas Generales</h4>
+                            <div class="stats-list">
+                                <div class="stat-item">
+                                    <span class="stat-label-small">Promedio de aportes:</span>
+                                    <span class="stat-value" id="averageAportes">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label-small">Mayor cantidad:</span>
+                                    <span class="stat-value" id="maxAportes">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label-small">Total registrados:</span>
+                                    <span class="stat-value" id="totalAportesGlobal">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h4>🎖️ Mi Categoría</h4>
+                            <div class="rank-display">
+                                <div id="categoryBadge" style="font-size: 3em; margin-bottom: 10px;">🥉</div>
+                                <div class="rank-label" id="categoryName">Bronce</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Empresa Automatizada - Sistema de Automatización Empresarial</p>
+            <p>Desarrollado con N8N • Powered by Google Gemini AI</p>
+        </div>
+    </footer>
+
+    <script>
+        const WEBHOOK_URL = 'https://elpepejijija56.app.n8n.cloud/webhook/52a7b206-b1e3-45d7-9a7c-8bdbc4474c5b';
+
+        document.getElementById('loginBtn').addEventListener('click', loadEmployeeData);
+        document.getElementById('employeeEmail').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') loadEmployeeData();
+        });
+
+        async function loadEmployeeData() {
+            const email = document.getElementById('employeeEmail').value.trim();
+            const messageEl = document.getElementById('loginMessage');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            if (!email) {
+                messageEl.style.color = '#c41e3a';
+                messageEl.textContent = 'Por favor ingresa tu correo';
+                return;
+            }
+
+            messageEl.style.color = '#fff';
+            messageEl.textContent = '⏳ Cargando datos...';
+            loginBtn.disabled = true;
+
+            try {
+                const response = await fetch(`${WEBHOOK_URL}?correo=${encodeURIComponent(email)}`);
+                
+                if (!response.ok) {
+                    throw new Error('Error en la conexión');
+                }
+
+                let data = await response.json();
+                
+                // Si viene como array, tomar el primer elemento
+                if (Array.isArray(data) && data.length > 0) {
+                    data = data[0];
+                }
+                
+                console.log('Datos recibidos:', data);
+                
+                if (!data.success) {
+                    messageEl.style.color = '#c41e3a';
+                    messageEl.textContent = '❌ ' + (data.error || 'Correo no encontrado');
+                    document.getElementById('dashboardContainer').style.display = 'none';
+                    loginBtn.disabled = false;
+                    return;
+                }
+
+                const employee = data.empleado;
+                const stats = data.estadisticas;
+
+                messageEl.style.color = '#4caf50';
+                messageEl.textContent = '✅ Acceso concedido';
+                
+                // Actualizar nombre y info
+                const nombreCapitalizado = employee.nombre.charAt(0).toUpperCase() + employee.nombre.slice(1);
+                document.getElementById('welcomeText').textContent = `¡Bienvenido, ${nombreCapitalizado}!`;
+                document.getElementById('employeeInfo').textContent = `${employee.puesto} | ${employee.edad} años`;
+                
+                // Actualizar estadísticas con valores reales
+                document.getElementById('employeeRank').textContent = `#${stats.miRanking}`;
+                document.getElementById('totalEmployees').textContent = stats.totalEmpleados;
+                document.getElementById('totalAportes').textContent = stats.totalAportes;
+                
+                // Calcular y mostrar estadísticas adicionales
+                updateAdditionalStats(data.ranking, stats, employee);
+                
+                // Mostrar dashboard
+                document.getElementById('dashboardContainer').style.display = 'block';
+                
+                // Crear gráfico de barras
+                createBarChart(data.ranking, email);
+                
+                // Crear top 5
+                createTopEmployees(data.ranking, email);
+                
+                loginBtn.disabled = false;
+                
+            } catch (error) {
+                console.error('Error completo:', error);
+                messageEl.style.color = '#c41e3a';
+                messageEl.textContent = '❌ Error al cargar los datos. Verifica tu conexión.';
+                document.getElementById('dashboardContainer').style.display = 'none';
+                loginBtn.disabled = false;
+            }
+        }
+
+        function createTopEmployees(ranking, myEmail) {
+            const container = document.getElementById('topEmployees');
+            
+            if (!ranking || ranking.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#b0b0b0; padding: 20px;">📊 No hay datos de ranking disponibles todavía.<br>Agrega aportes en el sistema para ver el top 5.</p>';
+                return;
+            }
+            
+            container.innerHTML = ranking.map((emp, index) => {
+                const isMe = emp.correo && emp.correo.toLowerCase() === myEmail.toLowerCase();
+                const nombreCompleto = `${emp.nombre} ${emp.apellidos || ''}`.trim();
+                return `
+                    <div class="top-item ${isMe ? 'highlight' : ''}">
+                        <span class="top-rank">#${index + 1}</span>
+                        <span class="top-name">${nombreCompleto}${isMe ? ' (Tú)' : ''}</span>
+                        <span class="top-aportes">${emp.aportes} aportes</span>
+                    </div>
+                `;
+            }).join('');
+        }
+function updateAdditionalStats(ranking, stats, employee) {
+            if (!ranking || ranking.length === 0) return;
+            
+            // Calcular progreso vs líder
+            const leader = ranking[0];
+            const myAportes = stats.totalAportes;
+            const leaderAportes = leader.aportes;
+            const percentage = leaderAportes > 0 ? Math.round((myAportes / leaderAportes) * 100) : 0;
+            
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            document.getElementById('progressText').textContent = `${percentage}% del líder (${leader.nombre})`;
+            
+            // Calcular aportes necesarios para top 3
+            let aportesParaTop3 = 0;
+            if (stats.miRanking > 3 && ranking.length >= 3) {
+                aportesParaTop3 = ranking[2].aportes - myAportes + 1;
+            }
+            document.getElementById('aportesToTop').textContent = aportesParaTop3 > 0 ? aportesParaTop3 : '¡Ya estás en Top 3!';
+            
+            // Calcular estadísticas generales
+            const totalAportesSum = ranking.reduce((sum, emp) => sum + emp.aportes, 0);
+            const average = Math.round(totalAportesSum / ranking.length);
+            const max = Math.max(...ranking.map(emp => emp.aportes));
+            
+            document.getElementById('averageAportes').textContent = average;
+            document.getElementById('maxAportes').textContent = max;
+            document.getElementById('totalAportesGlobal').textContent = totalAportesSum;
+            
+            // Determinar categoría
+            let badge = '🥉';
+            let category = 'Bronce';
+            
+            if (stats.miRanking === 1) {
+                badge = '🥇';
+                category = 'Oro - Líder';
+            } else if (stats.miRanking === 2) {
+                badge = '🥈';
+                category = 'Plata';
+            } else if (stats.miRanking === 3) {
+                badge = '🥉';
+                category = 'Bronce';
+            } else if (myAportes >= average) {
+                badge = '⭐';
+                category = 'Destacado';
+            } else if (myAportes > 0) {
+                badge = '🎯';
+                category = 'En Progreso';
+            } else {
+                badge = '🌱';
+                category = 'Iniciando';
+            }
+            
+            document.getElementById('categoryBadge').textContent = badge;
+            document.getElementById('categoryName').textContent = category;
+        }
+
+        function createBarChart(ranking, myEmail) {
+            const container = document.getElementById('chartContainer');
+            
+            if (!ranking || ranking.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#b0b0b0; padding: 20px;">📊 No hay datos disponibles para mostrar.</p>';
+                return;
+            }
+            
+            const maxAportes = Math.max(...ranking.map(emp => emp.aportes));
+            
+            container.innerHTML = ranking.slice(0, 8).map(emp => {
+                const isMe = emp.correo && emp.correo.toLowerCase() === myEmail.toLowerCase();
+                const nombreCompleto = `${emp.nombre} ${emp.apellidos || ''}`.trim();
+                const percentage = maxAportes > 0 ? (emp.aportes / maxAportes) * 100 : 0;
+                
+                return `
+                    <div class="chart-bar">
+                        <div class="chart-label" style="${isMe ? 'color: #c41e3a; font-weight: bold;' : ''}">${nombreCompleto}${isMe ? ' (Tú)' : ''}</div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar-fill" style="width: ${percentage}%"></div>
+                        </div>
+                        <div class="chart-value">${emp.aportes}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>       
